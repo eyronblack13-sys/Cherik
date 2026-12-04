@@ -1,3 +1,4 @@
+
 package com.example.ui.screens
 
 import android.app.Activity
@@ -63,7 +64,6 @@ import com.example.ui.components.CrewCharacterPreviewCanvas
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.LaserCrimson
 import com.example.ui.theme.SpaceBorder
-import com.example.ui.theme.SpaceMidnight
 import com.example.ui.theme.SpaceVoid
 import com.example.ui.theme.StarMuted
 import com.example.ui.theme.StarWhite
@@ -93,6 +93,15 @@ fun formatLocalizedNumber(value: Int, language: AppLanguage): String {
     return NumberFormat.getIntegerInstance(locale).format(value)
 }
 
+private fun getDefaultWebClientId(context: Context): String? {
+    val resourceId = context.resources.getIdentifier(
+        "default_web_client_id",
+        "string",
+        context.packageName
+    )
+    return if (resourceId != 0) context.getString(resourceId) else null
+}
+
 fun attemptAutoSignIn(
     context: Context,
     credentialManager: CredentialManager,
@@ -104,26 +113,31 @@ fun attemptAutoSignIn(
         onAuthSuccess()
         return
     }
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+
+    val clientId = getDefaultWebClientId(context)
+    if (clientId.isNullOrBlank()) {
         onUnauthenticated()
         return
     }
+
     val googleIdOption = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(true)
         .setServerClientId(clientId)
         .setAutoSelectEnabled(true)
         .build()
+
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(googleIdOption)
         .build()
+
     scope.launch {
         try {
             val cred = credentialManager.getCredential(context, request).credential
             if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
+                Firebase.auth.signInWithCredential(
+                    GoogleAuthProvider.getCredential(token, null)
+                ).await()
                 onAuthSuccess()
             } else {
                 onUnauthenticated()
@@ -142,24 +156,32 @@ fun onGoogleSignInClicked(
     scope: CoroutineScope,
     onAuthCancelled: () -> Unit = {}
 ) {
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
-        onAuthError("Google Sign-In configuration missing: default_web_client_id not found")
+    val clientId = getDefaultWebClientId(context)
+    if (clientId.isNullOrBlank()) {
+        onAuthError("Google Sign-In is not configured. Firebase configuration is missing.")
         return
     }
-    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+
+    val signInOption = GetSignInWithGoogleOption.Builder(
+        serverClientId = clientId
+    ).build()
+
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)
         .build()
+
     scope.launch {
         try {
             val activity = context as? Activity
                 ?: throw IllegalStateException("Activity context required for Google Sign-In")
+
             val cred = credentialManager.getCredential(activity, request).credential
+
             if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
+                Firebase.auth.signInWithCredential(
+                    GoogleAuthProvider.getCredential(token, null)
+                ).await()
                 onAuthSuccess()
             } else {
                 onAuthError("Unexpected credential type")
@@ -202,7 +224,10 @@ fun AuthGateDialogOrScreen(
     onContinueOffline: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(activityContext) { CredentialManager.create(activityContext) }
+    val credentialManager = remember(activityContext) {
+        CredentialManager.create(activityContext)
+    }
+
     var isLoading by remember { mutableStateOf(false) }
     var errorText by remember { mutableStateOf<String?>(null) }
 
@@ -219,6 +244,7 @@ fun AuthGateDialogOrScreen(
                 .fillMaxSize()
                 .alpha(0.45f)
         )
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -239,30 +265,48 @@ fun AuthGateDialogOrScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Bilingual Language Switcher right on Auth Screen
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { onSelectLanguage(AppLanguage.ENGLISH) },
-                    border = BorderStroke(1.dp, if (language == AppLanguage.ENGLISH) ElectricCyan else SpaceBorder),
+                    border = BorderStroke(
+                        1.dp,
+                        if (language == AppLanguage.ENGLISH) ElectricCyan else SpaceBorder
+                    ),
                     shape = RoundedCornerShape(50),
                     modifier = Modifier.testTag("auth_lang_en")
                 ) {
-                    Text(lStr(R.string.language_english), color = if (language == AppLanguage.ENGLISH) ElectricCyan else StarMuted)
+                    Text(
+                        lStr(R.string.language_english),
+                        color = if (language == AppLanguage.ENGLISH) ElectricCyan else StarMuted
+                    )
                 }
+
                 OutlinedButton(
                     onClick = { onSelectLanguage(AppLanguage.PERSIAN) },
-                    border = BorderStroke(1.dp, if (language == AppLanguage.PERSIAN) ElectricCyan else SpaceBorder),
+                    border = BorderStroke(
+                        1.dp,
+                        if (language == AppLanguage.PERSIAN) ElectricCyan else SpaceBorder
+                    ),
                     shape = RoundedCornerShape(50),
                     modifier = Modifier.testTag("auth_lang_fa")
                 ) {
-                    Text(lStr(R.string.language_persian), color = if (language == AppLanguage.PERSIAN) ElectricCyan else StarMuted)
+                    Text(
+                        lStr(R.string.language_persian),
+                        color = if (language == AppLanguage.PERSIAN) ElectricCyan else StarMuted
+                    )
                 }
             }
 
             Spacer(Modifier.height(24.dp))
 
             CrewCharacterPreviewCanvas(
-                loadout = CharacterLoadout(colorId = "color_cyan", hatId = "hat_antenna", costumeId = "costume_suit", accessoryId = "acc_cape", skinId = "skin_neon"),
+                loadout = CharacterLoadout(
+                    colorId = "color_cyan",
+                    hatId = "hat_antenna",
+                    costumeId = "costume_suit",
+                    accessoryId = "acc_cape",
+                    skinId = "skin_neon"
+                ),
                 modifier = Modifier.size(135.dp),
                 animateWalk = true
             )
@@ -275,14 +319,18 @@ fun AuthGateDialogOrScreen(
                 color = StarWhite,
                 textAlign = TextAlign.Center
             )
+
             Spacer(Modifier.height(8.dp))
+
             Text(
                 text = lStr(R.string.auth_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = ElectricCyan,
                 textAlign = TextAlign.Center
             )
+
             Spacer(Modifier.height(8.dp))
+
             Text(
                 text = lStr(R.string.auth_subtitle),
                 style = MaterialTheme.typography.bodyLarge,
@@ -329,7 +377,10 @@ fun AuthGateDialogOrScreen(
                     )
                 },
                 enabled = !isLoading,
-                colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = SpaceVoid),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ElectricCyan,
+                    contentColor = SpaceVoid
+                ),
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -337,7 +388,11 @@ fun AuthGateDialogOrScreen(
                     .testTag("google_sign_in_button")
             ) {
                 if (isLoading) {
-                    CircularProgressIndicator(Modifier.size(22.dp), color = SpaceVoid, strokeWidth = 2.5.dp)
+                    CircularProgressIndicator(
+                        Modifier.size(22.dp),
+                        color = SpaceVoid,
+                        strokeWidth = 2.5.dp
+                    )
                 } else {
                     Icon(Icons.Default.AccountCircle, contentDescription = null)
                     Spacer(Modifier.width(10.dp))
