@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player profile, cosmetic customization loadout, owned shop items, and game statistics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "coins": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "selectedPresetId": { "type": "string" },
+        "selectedColorId": { "type": "string" },
+        "selectedHatId": { "type": "string" },
+        "selectedCostumeId": { "type": "string" },
+        "selectedAccessoryId": { "type": "string" },
+        "selectedSkinId": { "type": "string" },
+        "ownedItems": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "coins", "gamesPlayed", "wins", "selectedPresetId", "selectedColorId", "selectedHatId", "selectedCostumeId", "selectedAccessoryId", "selectedSkinId", "ownedItems", "createdAt", "updatedAt"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Online multiplayer room supporting 4-15 players, host settings, match phase, sabotages, and meetings.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "roomName": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "publicRoom": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["LOBBY", "PLAYING", "MEETING", "FINISHED"] },
+        "mapId": { "type": "string", "enum": ["SPACE_STATION", "RESEARCH_LAB", "ABANDONED_FACILITY"] },
+        "maxPlayers": { "type": "integer" },
+        "impostorCount": { "type": "integer" },
+        "matchDurationSec": { "type": "integer" },
+        "votingDurationSec": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "activeSabotage": { "type": "string", "enum": ["NONE", "LIGHTS", "REACTOR", "OXYGEN"] },
+        "sabotageDeadlineMs": { "type": "integer" },
+        "meetingCallerUid": { "type": "string" },
+        "meetingReason": { "type": "string", "enum": ["NONE", "EMERGENCY", "REPORT"] },
+        "meetingEndsAtMs": { "type": "integer" },
+        "ejectedUid": { "type": "string" },
+        "winnerTeam": { "type": "string", "enum": ["NONE", "CREWMATES", "IMPOSTORS"] },
+        "tasksCompletedTotal": { "type": "integer" },
+        "tasksRequiredTotal": { "type": "integer" },
+        "matchStartedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "roomName", "hostUid", "publicRoom", "status", "mapId", "maxPlayers", "impostorCount", "matchDurationSec", "votingDurationSec", "memberUids", "activeSabotage", "sabotageDeadlineMs", "meetingCallerUid", "meetingReason", "meetingEndsAtMs", "ejectedUid", "winnerTeam", "tasksCompletedTotal", "tasksRequiredTotal", "matchStartedAtMs", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Real-time player state, position, cosmetics, role, tasks, and vote within a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "displayName": { "type": "string" },
+        "colorId": { "type": "string" },
+        "hatId": { "type": "string" },
+        "costumeId": { "type": "string" },
+        "accessoryId": { "type": "string" },
+        "skinId": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "facingRight": { "type": "boolean" },
+        "moving": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["CREWMATE", "IMPOSTOR"] },
+        "alive": { "type": "boolean" },
+        "inVent": { "type": "boolean" },
+        "tasksDone": { "type": "integer" },
+        "tasksTotal": { "type": "integer" },
+        "votedForUid": { "type": "string" },
+        "lastKillAtMs": { "type": "integer" },
+        "lastActiveAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "memberUids", "displayName", "colorId", "hatId", "costumeId", "accessoryId", "skinId", "x", "y", "facingRight", "moving", "role", "alive", "inVent", "tasksDone", "tasksTotal", "votedForUid", "lastKillAtMs", "lastActiveAtMs", "createdAt", "updatedAt"]
+    },
+    "EliminatedBody": {
+      "title": "EliminatedBody",
+      "description": "Eliminated crewmate body placed on the map until reported.",
+      "type": "object",
+      "properties": {
+        "victimUid": { "type": "string" },
+        "killerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "colorId": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "reported": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["victimUid", "killerUid", "memberUids", "colorId", "x", "y", "reported", "createdAt"]
+    },
+    "MeetingChatMessage": {
+      "title": "MeetingChatMessage",
+      "description": "Real-time meeting chat message supporting Persian and English text.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderName": { "type": "string" },
+        "senderColorId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "memberUids", "senderName", "senderColorId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile, cosmetics, and progression."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Multiplayer room state and match settings."
+    },
+    "/rooms/{roomId}/players/{playerUid}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Synchronized player entity inside a multiplayer room."
+    },
+    "/rooms/{roomId}/bodies/{bodyId}": {
+      "schema": { "$ref": "#/entities/EliminatedBody" },
+      "description": "Reported/unreported bodies inside a match."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MeetingChatMessage" },
+      "description": "In-meeting text chat messages."
+    }
+  }
+}

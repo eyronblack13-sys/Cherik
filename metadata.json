@@ -1,0 +1,6 @@
+{
+  "name": "Shadow Crew",
+  "description": "Multiplayer social deduction game inspired by space mystery adventures with 3 maps, 20+ character designs, offline AI practice, and full Persian & English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

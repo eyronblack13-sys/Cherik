@@ -1,0 +1,157 @@
+<resources>
+    <string name="app_name">خدمه سایه</string>
+    <string name="app_subtitle">در اعماق فضا به هیچ‌کس اعتماد نکنید</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
+
+    <!-- Auth & Profile -->
+    <string name="auth_title">به خدمه سایه خوش آمدید</string>
+    <string name="auth_subtitle">برای ساخت اتاق آنلاین، همگام‌سازی شخصیت‌ها و بازی با ۴ تا ۱۵ بازیکن با گوگل وارد شوید.</string>
+    <string name="sign_in_google">ورود با حساب گوگل</string>
+    <string name="auth_offline_cta">یا تمرین آفلاین با هوش مصنوعی</string>
+    <string name="sign_out">خروج از حساب</string>
+    <string name="player_name_label">نام بازیکن</string>
+    <string name="coins_label">سکه</string>
+
+    <!-- Main Menu -->
+    <string name="menu_online_multiplayer">بازی آنلاین چندنفره</string>
+    <string name="menu_offline_practice">تمرین آفلاین (ربات)</string>
+    <string name="menu_create_room">ساخت اتاق</string>
+    <string name="menu_join_room">ورود به اتاق</string>
+    <string name="menu_customization">سفارشی‌سازی شخصیت</string>
+    <string name="menu_shop">فروشگاه</string>
+    <string name="menu_settings">تنظیمات</string>
+    <string name="menu_language">زبان</string>
+    <string name="menu_exit">خروج از بازی</string>
+    <string name="back_cd">بازگشت</string>
+
+    <!-- Multiplayer Lobby & Matchmaking -->
+    <string name="online_lobby_browser_title">چندنفره آنلاین</string>
+    <string name="public_matchmaking_btn">جستجوی سریع بازی عمومی</string>
+    <string name="public_rooms_header">اتاق‌های عمومی فعال</string>
+    <string name="no_public_rooms">در حال حاضر اتاق عمومی بازی وجود ندارد. یک اتاق بسازید و دوستانتان را دعوت کنید!</string>
+    <string name="room_name_label">نام اتاق</string>
+    <string name="room_name_default">ایستگاه سایه</string>
+    <string name="room_code_label">کد اتاق</string>
+    <string name="enter_room_code_hint">کد ۶ رقمی اتاق را وارد کنید (مثلاً SC7492)</string>
+    <string name="room_visibility_public">اتاق عمومی</string>
+    <string name="room_visibility_private">اتاق خصوصی (فقط با کد)</string>
+    <string name="invite_friends_btn">دعوت دوستان</string>
+    <string name="invite_share_text">به اتاق خدمه سایه من بپیوندید! کد اتاق: %1$s</string>
+    <string name="copied_code_msg">کد اتاق کپی شد: %1$s</string>
+    <string name="create_room_btn">ساخت لابی</string>
+    <string name="join_by_code_btn">ورود با کد</string>
+    <string name="start_match_btn">شروع مسابقه</string>
+    <string name="leave_room_btn">خروج از اتاق</string>
+    <string name="need_min_players">حداقل ۴ بازیکن برای شروع آنلاین لازم است (یا از تمرین آفلاین استفاده کنید).</string>
+    <string name="players_count_fmt">%1$d از %2$d بازیکن</string>
+    <string name="host_badge">میزبان</string>
+    <string name="reconnect_banner">در حال اتصال مجدد به اتاق %1$s…</string>
+    <string name="rejoin_active_room">بازگشت به بازی فعال (%1$s)</string>
+
+    <!-- Maps -->
+    <string name="select_map_label">انتخاب نقشه</string>
+    <string name="map_space_station">ایستگاه فضایی</string>
+    <string name="map_research_lab">آزمایشگاه سری تحقیقات</string>
+    <string name="map_abandoned_facility">تأسیسات متروکه فضایی</string>
+
+    <!-- Offline Practice -->
+    <string name="offline_setup_title">تمرین آفلاین با هوش مصنوعی</string>
+    <string name="bot_difficulty_label">سطح هوش مصنوعی ربات‌ها</string>
+    <string name="diff_easy">آسان</string>
+    <string name="diff_normal">متوسط</string>
+    <string name="diff_hard">حرفه‌ای</string>
+    <string name="bot_count_label">تعداد کل بازیکنان (شما + ربات‌ها)</string>
+    <string name="practice_role_label">نقش تمرینی</string>
+    <string name="role_random">تصادفی</string>
+    <string name="role_crewmate">عضو خدمه</string>
+    <string name="role_impostor">خائن (ایمپاستر)</string>
+    <string name="launch_practice_btn">شروع تمرین آفلاین</string>
+
+    <!-- Gameplay HUD & Roles -->
+    <string name="role_banner_crewmate">عضو خدمه — مأموریت‌ها را کامل کنید و خائنان را شناسایی کنید!</string>
+    <string name="role_banner_impostor">خائن — سیستم‌ها را خراب کنید، از دریچه‌ها عبور کنید و خدمه را حذف کنید!</string>
+    <string name="ghost_status">حذف شده (روح) — مأموریت‌های باقی‌مانده را تمام کنید!</string>
+    <string name="tasks_progress_fmt">مأموریت‌ها: %1$d از %2$d</string>
+    <string name="alive_count_fmt">زنده: %1$d</string>
+    <string name="btn_use_task">انجام</string>
+    <string name="btn_report">گزارش</string>
+    <string name="btn_meeting">جلسه</string>
+    <string name="btn_kill">حذف</string>
+    <string name="btn_vent">دریچه</string>
+    <string name="btn_exit_vent">خروج</string>
+    <string name="btn_sabotage">خرابکاری</string>
+    <string name="btn_fix_sabotage">تعمیر</string>
+    <string name="sabotage_lights">برق قطع شد! دید کاهش یافت</string>
+    <string name="sabotage_reactor">بحران راکتور! (%1$d ثانیه)</string>
+    <string name="sabotage_oxygen">کاهش اکسیژن! (%1$d ثانیه)</string>
+    <string name="sabotage_menu_title">انتخاب خرابکاری</string>
+    <string name="sabotage_opt_lights">قطع روشنایی</string>
+    <string name="sabotage_opt_reactor">ذوب راکتور</string>
+    <string name="sabotage_opt_oxygen">تخلیه اکسیژن</string>
+
+    <!-- Meetings & Chat -->
+    <string name="meeting_emergency_title">جلسه اضطراری</string>
+    <string name="meeting_report_title">پیکر کشف شد!</string>
+    <string name="meeting_timer_fmt">پایان رأی‌گیری تا %1$d ثانیه</string>
+    <string name="vote_skip">رد کردن رأی</string>
+    <string name="voted_badge">رأی داد</string>
+    <string name="dead_badge">حذف</string>
+    <string name="chat_placeholder">پیام خود را به فارسی یا انگلیسی بنویسید…</string>
+    <string name="send_cd">ارسال</string>
+    <string name="eject_none">هیچ‌کس اخراج نشد.</string>
+    <string name="eject_player_fmt">%1$s از سفینه اخراج شد.</string>
+
+    <!-- Tasks Mini-Games -->
+    <string name="task_wires_title">اتصال سیم‌های برق</string>
+    <string name="task_keypad_title">وارد کردن رمز راکتور</string>
+    <string name="task_oxygen_title">تنظیم فیلتر اکسیژن</string>
+    <string name="task_bioscan_title">اسکن نمونه زیستی</string>
+    <string name="task_fuel_title">سوخت‌گیری موتورها</string>
+    <string name="task_shields_title">کالیبره سپر دفاعی</string>
+    <string name="task_completed_toast">مأموریت انجام شد!</string>
+    <string name="task_hold_to_fill">برای شارژ نگه دارید</string>
+    <string name="task_tap_nodes">گره‌های روشن را به ترتیب لمس کنید</string>
+
+    <!-- Victory & Defeat -->
+    <string name="victory_crewmates_title">خدمه پیروز شدند!</string>
+    <string name="victory_impostors_title">خائنان پیروز شدند!</string>
+    <string name="defeat_title">شکست</string>
+    <string name="victory_title">پیروزی</string>
+    <string name="reward_coins_fmt">+%1$d سکه پاداش</string>
+    <string name="play_again_btn">بازی دوباره</string>
+    <string name="return_menu_btn">بازگشت به منوی اصلی</string>
+
+    <!-- Customization & Shop -->
+    <string name="tab_presets">۲۴ شخصیت</string>
+    <string name="tab_colors">رنگ‌ها</string>
+    <string name="tab_hats">کلاه‌ها</string>
+    <string name="tab_costumes">لباس‌ها</string>
+    <string name="tab_accessories">اکسسوری</string>
+    <string name="tab_skins">پوسته‌ها</string>
+    <string name="equipped_label">انتخاب‌شده</string>
+    <string name="owned_label">دارای مالکیت</string>
+    <string name="equip_btn">استفاده</string>
+    <string name="buy_btn_fmt">خرید (%1$d)</string>
+    <string name="not_enough_coins">سکه کافی نیست! با بازی کردن سکه جمع کنید.</string>
+    <string name="save_profile_btn">ذخیره ظاهر</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="graphics_quality_label">کیفیت گرافیک</string>
+    <string name="gfx_low">ذخیره باتری</string>
+    <string name="gfx_medium">متعادل</string>
+    <string name="gfx_high">فوق‌العاده ۲.۵ بعدی</string>
+    <string name="music_volume_label">صدای موسیقی</string>
+    <string name="sfx_volume_label">صدای افکت‌ها</string>
+    <string name="sensitivity_label">حساسیت جوی‌استیک</string>
+    <string name="touch_size_label">اندازه کنترل لمسی</string>
+    <string name="touch_compact">کوچک</string>
+    <string name="touch_standard">استاندارد</string>
+    <string name="touch_large">بزرگ</string>
+    <string name="match_duration_label">مدت مسابقه</string>
+    <string name="impostor_count_label">تعداد خائنان</string>
+    <string name="voting_duration_label">زمان رأی‌گیری</string>
+    <string name="seconds_fmt">%1$d ثانیه</string>
+    <string name="minutes_fmt">%1$d دقیقه</string>
+</resources>
